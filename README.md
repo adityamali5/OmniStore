@@ -119,3 +119,86 @@ SkillMe
 ### Author
 
 Aditya Mali 
+
+---
+
+## Week 3 – Real Products, Detail Pages & Routing
+
+As part of my React Frontend Internship at SkillMe,
+I upgraded OmniStore from a static product catalogue
+to a dynamic e-commerce application with API integration
+and client-side routing.
+
+### Features Implemented
+
+- Real-time product fetching using the DummyJSON API
+- Dynamic product detail pages
+- Client-side navigation using React Router
+- Product image gallery
+- Product ratings and stock availability
+- Discount percentage badges
+- Live product search
+- Dynamic category filtering
+- Shopping cart with localStorage persistence
+- Loading and error handling with retry functionality
+- Custom 404 Not Found page
+- Responsive product detail layouts
+
+### Technologies Used
+
+- React.js
+- JavaScript (ES6+)
+- React Router DOM
+- Vite
+- CSS3
+- DummyJSON REST API
+- LocalStorage
+- Git & GitHub
+- Vercel
+
+### React Concepts Practiced
+
+- useState
+- useEffect
+- useParams
+- useNavigate
+- Component-based architecture
+- Conditional rendering
+- Asynchronous data fetching
+- Dynamic routing and URL parameters
+- API error handling
+
+### API Integration
+
+Products: https://dummyjson.com/products?limit=30
+
+Categories: https://dummyjson.com/products/categories
+
+Product Details: https://dummyjson.com/products/1
+
+### Application Routes
+
+| Route | Description |
+|-------|-------------|
+| / | Product catalogue |
+| /product/:id | Individual product details |
+| * | Custom 404 page |
+
+### Live Demo
+
+https://omni-store-aditya.vercel.app/
+
+### Learning Outcomes
+
+This milestone helped me understand how React applications
+communicate with external APIs, manage asynchronous data,
+handle errors and provide seamless navigation without
+full-page reloads.
+
+I also improved my understanding of reusable components,
+state management and production deployment.
+
+### Author
+
+Aditya Mali
+React Frontend Intern – SkillMe

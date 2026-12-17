@@ -1,211 +1,156 @@
-import { useState, useEffect } from 'react'
-import './App.css'
+import { useEffect, useState } from 'react'
+import { Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import ProductGrid from './components/ProductGrid'
-import Footer from './components/Footer'
-import products from './data/products'
+import ProductDetail from './components/ProductDetail'
 import Cart from './components/Cart'
+import Footer from './components/Footer'
+import { api, getJSON, toProduct, cartKey, readCart, addItem } from './store'
+import './App.css'
+import './week3.css'
 
 function App() {
-  // Shopping cart state
- // Load saved cart from localStorage
-const [cart, setCart] = useState(() => {
-  try {
-    const savedCart = localStorage.getItem('omniStoreCart')
-    const items = savedCart ? JSON.parse(savedCart) : []
-
-    if (!Array.isArray(items)) return []
-
-    return items.flatMap((item) => {
-      const product = products.find((p) => p.id === item?.id)
-
-      if (!product || !Number.isSafeInteger(item.qty) || item.qty < 1) {
-        return []
-      }
-
-      return [{ ...product, qty: item.qty }]
-    })
-    // Automatically hide notification
-useEffect(() => {
-  if (!toast) return
-
-  const timer = setTimeout(() => {
-    setToast(null)
-  }, 2500)
-
-  return () => clearTimeout(timer)
-}, [toast])
-  } catch {
-    return []
-  }
-})
-
-  // Search state
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [categories, setCategories] = useState([])
+  const [category, setCategory] = useState('')
   const [search, setSearch] = useState('')
-  // Category filter
-const [selectedCategory, setSelectedCategory] = useState('All')
-
-// Automatically get unique categories
-const categories = [
-  'All',
-  ...new Set(products.map((product) => product.category))
-]
-
-  // Cart visibility
+  const [cart, setCart] = useState(readCart)
   const [isCartOpen, setIsCartOpen] = useState(false)
-  
-  // Toast notification
-const [toast, setToast] = useState(null)
+  const [toast, setToast] = useState(null)
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
 
-  // Automatically save cart changes
-useEffect(() => {
-  try {
-    localStorage.setItem(
-      'omniStoreCart',
-      JSON.stringify(cart)
-    )
-  } catch (error) {
-    console.warn('Unable to save cart:', error)
-  }
-}, [cart])
+  // Load the catalogue once. Keep category failures separate from product errors.
+  useEffect(() => {
+    const controller = new AbortController()
+    const { signal } = controller
 
-  // Add product to cart
-  const onAddToCart = (product) => {
-    setToast({
-  message: `${product.title} added to cart`
-})
-    setCart((prevCart) => {
-      const existingProduct = prevCart.find(
-        (item) => item.id === product.id
-      )
+    getJSON(api + '?limit=30', signal)
+      .then(data => {
+        const items = data.products.map(toProduct)
+        if (!signal.aborted) setProducts(items)
+      })
+      .catch(() => {
+        if (!signal.aborted) setError('We couldn’t load products. Check your connection and try again.')
+      })
+      .finally(() => {
+        if (!signal.aborted) setLoading(false)
+      })
 
-      if (existingProduct) {
-        return prevCart.map((item) =>
-          item.id === product.id
-            ? { ...item, qty: item.qty + 1 }
-            : item
-        )
-      }
+    getJSON(api + '/categories', signal)
+      .then(data => {
+        if (!signal.aborted && Array.isArray(data)) setCategories(data)
+      })
+      .catch(() => {
+        // The filter can still use the category slugs from the products.
+      })
+    return () => controller.abort()
+  }, [])
 
-      return [...prevCart, { ...product, qty: 1 }]
-    })
-  }
+  useEffect(() => {
+    try {
+      localStorage.setItem(cartKey, JSON.stringify(cart))
+    } catch (error) {
+      console.warn('Unable to save cart', error)
+    }
+  }, [cart])
 
-  // Change product quantity
-  const updateQuantity = (id, change) => {
-    setCart((prevCart) =>
-      prevCart
-        .map((item) =>
-          item.id === id
-            ? { ...item, qty: item.qty + change }
-            : item
-        )
-        .filter((item) => item.qty > 0)
-    )
-  }
+  useEffect(() => {
+    if (!toast) return
+    const timer = setTimeout(() => setToast(null), 2500)
+    return () => clearTimeout(timer)
+  }, [toast])
 
-  // Remove product
-  const removeFromCart = (id) => {
-    setCart((prevCart) =>
-      prevCart.filter((item) => item.id !== id)
-    )
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  function onAddToCart(product) {
+    setCart(items => addItem(items, product))
+    setToast({ message: product.title + ' added to cart' })
   }
 
-  // Calculate total items
-  const cartCount = cart.reduce(
-    (total, item) => total + item.qty,
-    0
+  function updateQuantity(id, change) {
+    setCart(items => items.map(item => item.id === id
+      ? { ...item, qty: item.qty + change } : item
+    ).filter(item => item.qty > 0))
+  }
+
+  function handleSearch(value) {
+    setSearch(value)
+    if (pathname !== '/') {
+      setCategory('')
+      navigate('/')
+    }
+  }
+
+  const cartCount = cart.reduce((sum, item) => sum + item.qty, 0)
+  const cartTotal = cart.reduce((sum, item) => sum + Math.round(item.price * 100) * item.qty, 0) / 100
+  const slugs = [...new Set(products.map(item => item.category))]
+  const filtered = products.filter(item =>
+    (!category || item.category === category) &&
+    item.title.toLowerCase().includes(search.trim().toLowerCase())
   )
 
-  // Calculate total price
-  const cartTotal = cart.reduce(
-    (total, item) => total + item.price * item.qty,
-    0
+  const home = (
+    <>
+      <h2 className="section-title">Our Collection</h2>
+      <p className="section-description">Discover everyday essentials curated for you.</p>
+      {loading ? <p className="no-products" role="status">Loading products...</p>
+        : error ? (
+          <div className="om-message" role="alert">
+            <p>{error}</p>
+            <button onClick={() => window.location.reload()}>Try again</button>
+          </div>
+        ) : (
+          <>
+            <div className="category-filters">
+              {['', ...slugs].map(slug => (
+                <button key={slug || 'all'} type="button"
+                  className={'filter-btn' + (category === slug ? ' active' : '')}
+                  aria-pressed={category === slug} onClick={() => setCategory(slug)}>
+                  {slug ? categories.find(c => c.slug === slug)?.name || slug : 'All Products'}
+                </button>
+              ))}
+            </div>
+            {filtered.length
+              ? <ProductGrid products={filtered} onAddToCart={onAddToCart} />
+              : <p className="no-products">No products found</p>}
+          </>
+        )}
+    </>
   )
-
-  // Search and category filtering
-const filteredProducts = products.filter((product) => {
-  const matchesSearch = product.title
-    .toLowerCase()
-    .includes(search.trim().toLowerCase())
-
-  const matchesCategory =
-    selectedCategory === 'All' ||
-    product.category === selectedCategory
-
-  return matchesSearch && matchesCategory
-})
 
   return (
     <>
-      <Header
-        cartCount={cartCount}
-        search={search}
-        setSearch={setSearch}
-        openCart={() => setIsCartOpen(true)}
-      />
-
+      <Header cartCount={cartCount} search={search} setSearch={handleSearch}
+        openCart={() => setIsCartOpen(true)} />
       <main className="container">
-        <h2 className="section-title">
-          Our Collection
-        </h2>
-
-        <p className="section-description">
-          Discover everyday essentials curated for you.
-        </p>
-        {/* Category Filters */}
-<div className="category-filters">
-  {categories.map((category) => (
-    <button
-      key={category}
-      type="button"
-      className={`filter-btn ${
-        selectedCategory === category ? 'active' : ''
-      }`}
-      onClick={() => setSelectedCategory(category)}
-      aria-pressed={selectedCategory === category}
-    >
-      {category === 'All' ? 'All Products' : category}
-    </button>
-  ))}
-</div>
-
-        {filteredProducts.length > 0 ? (
-          <ProductGrid
-            products={filteredProducts}
-            onAddToCart={onAddToCart}
-          />
-        ) : (
-          <p className="no-products">
-            No products found
-          </p>
-        )}
+        <Routes>
+          <Route path="/" element={home} />
+          <Route path="/product/:id" element={<ProductDetail onAddToCart={onAddToCart} />} />
+          <Route path="*" element={
+            <section className="om-message">
+              <h2>404 · Page Not Found</h2>
+              <Link to="/">Back to collection</Link>
+            </section>
+          } />
+        </Routes>
       </main>
-      {isCartOpen && (
-  <Cart
-    cart={cart}
-    cartTotal={cartTotal}
-    updateQuantity={updateQuantity}
-    removeFromCart={removeFromCart}
-    closeCart={() => setIsCartOpen(false)}
-  />
-)}
-{/* Toast Notification */}
-{toast && (
-  <div className="toast" role="status">
-    <span className="toast-icon">✓</span>
-
-    <span>{toast.message}</span>
-
-    <button
-      className="toast-close"
-      onClick={() => setToast(null)}
-      aria-label="Close notification"
-    >
-      ×
-    </button>
-  </div>
-)}
+      {isCartOpen && <Cart cart={cart} cartTotal={cartTotal}
+        updateQuantity={updateQuantity}
+        removeFromCart={id => setCart(items => items.filter(item => item.id !== id))}
+        closeCart={() => setIsCartOpen(false)} />}
+      {toast && (
+        <div className="toast" role="status">
+          <span className="toast-icon">✓</span>
+          <span>{toast.message}</span>
+          <button className="toast-close" onClick={() => setToast(null)}
+            aria-label="Close notification">×</button>
+        </div>
+      )}
       <Footer />
     </>
   )

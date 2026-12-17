@@ -1,0 +1,22 @@
+/* Stretch the title link across the card, keeping the cart button separate. */
+.product-card.om-card { position: relative; }
+.om-card .product-info, .om-card h3, .om-card .om-link { position: static; }
+.om-card .om-link { color: inherit; text-decoration: none; }
+.om-link::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.om-link:focus-visible::after { outline: 3px solid #285cb4; outline-offset: -4px; }
+.om-card .add-to-cart-btn { position: relative; z-index: 3; }
+.om-card .product-image img { object-fit: contain; }
+.om-page, .om-message { padding: 2rem 0; }
+.om-message { text-align: center; display: grid; justify-items: center; gap: 1rem; }
+.om-message button { padding: .7rem 1.4rem; border-radius: .6rem; background: #223047; color: white; cursor: pointer; }
+.om-page a, .om-message a { color: inherit; text-decoration: underline; }
+.om-detail { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1.5rem,5vw,5rem); align-items: center; margin: 2rem auto; max-width: 1050px; }
+.om-hero { width: 100%; aspect-ratio: 1; object-fit: contain; background: #f6f7f9; border-radius: 1rem; }
+.om-copy { display: grid; gap: 1rem; line-height: 1.6; }
+.om-copy h2 { font-size: clamp(1.6rem,3vw,2.5rem); line-height: 1.15; }
+.om-thumbs { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+.om-thumbs button { border: 2px solid #ddd; border-radius: .6rem; cursor: pointer; background: white; padding: .2rem; }
+.om-thumbs img { width: 56px; height: 56px; object-fit: contain; }
+.om-thumbs button[aria-pressed=true] { border-color: #223047; }
+.om-copy button:disabled, .om-card button:disabled { opacity: .6; cursor: default; }
+@media (max-width: 700px) { .om-detail { grid-template-columns: 1fr; } }
