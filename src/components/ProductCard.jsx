@@ -1,8 +1,12 @@
-function ProductCard({ product }) {
+function ProductCard({ product, onAddToCart }) {
   return (
     <div className="product-card">
       <div className="product-image">
-        <img src={product.image} alt={product.title} />
+        <img
+          src={product.image}
+          alt={product.title}
+          loading="lazy"
+        />
 
         {product.onSale && (
           <span className="sale-badge">SALE</span>
@@ -11,6 +15,7 @@ function ProductCard({ product }) {
 
       <div className="product-info">
         <p className="category">{product.category}</p>
+
         <h3>{product.title}</h3>
 
         <p className="price">
@@ -19,6 +24,14 @@ function ProductCard({ product }) {
             currency: 'INR'
           })}
         </p>
+
+        <button
+          type="button"
+          className="add-to-cart-btn"
+          onClick={() => onAddToCart(product)}
+        >
+          Add to Cart
+        </button>
       </div>
     </div>
   )

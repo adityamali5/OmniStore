@@ -43,3 +43,79 @@ React and Vite as part of my Week 1 internship assignment.
 Through this project, I learned how to create reusable
 React components, pass data using props, render lists
 using map(), and build responsive layouts using CSS Grid.
+
+## 🚀 Week 2 – Shopping Cart & Search with State
+
+### Overview
+
+In Week 2 of my React internship at SkillMe, I enhanced OmniStore by implementing an interactive shopping cart, real-time product search and dynamic category filtering using React state management.
+
+### Features Implemented
+
+- Functional Add to Cart buttons
+- Dynamic cart item counter
+- Increase and decrease product quantities
+- Automatic removal when quantity reaches zero
+- Duplicate product handling
+- Real-time total price calculation
+- Live product search
+- No products found message
+- Responsive sliding shopping cart
+- Dynamic category filters
+- Persistent cart using localStorage
+- Animated toast notifications
+- Mobile-responsive interface
+
+### Technologies Used
+
+- React.js
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- Vite
+- Git and GitHub
+- Vercel
+
+### Concepts Learned
+
+- React useState and useEffect hooks
+- Event handling
+- Lifting state up
+- Passing functions through props
+- Immutable state updates
+- Conditional rendering
+- Array methods – map, filter, find and reduce
+- Browser localStorage
+
+### Getting Started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+### Live Demo
+
+[Visit OmniStore](https://omni-store-aditya.vercel.app/)
+
+### Internship
+
+React Frontend Development Internship  
+SkillMe
+
+### Author
+
+Aditya Mali 
