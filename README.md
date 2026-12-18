@@ -1,204 +1,134 @@
-# OmniStore
 
-OmniStore is a responsive e-commerce homepage built using
-React and Vite as part of my Week 1 internship assignment.
+# OmniStore — Modern E-Commerce Marketplace
+
+A responsive e-commerce application built using React
+and Vite as part of my React Frontend Development
+Internship at SkillMe.
+
+## Live Demo
+
+https://omni-store-aditya.vercel.app/
+
+## Project Overview
+
+OmniStore provides a modern online shopping experience
+with dynamic product listings, product details, category
+filters, search, shopping cart and a simulated checkout
+system.
 
 ## Features
 
-- Reusable React components
-- Responsive product grid
-- Dynamic product rendering
-- Product sale badges
-- Indian currency formatting
-- Shopping cart icon with a fixed count
-- Responsive header and footer
-- Product hover animations
+### Week 1 — React Fundamentals
+- React project setup using Vite
+- Reusable UI components
+- Dynamic product catalogue
+- Responsive website design
+- Component communication using props
+
+### Week 2 — State Management
+- Interactive shopping cart
+- Add and remove products
+- Product quantity management
+- Real-time cart total calculation
+- Live product search
+
+### Week 3 — API Integration and Routing
+- DummyJSON API integration
+- Dynamic product details
+- React Router navigation
+- Product category filtering
+- Loading and error handling
+- Product image gallery
+
+### Week 4 — Advanced React and Checkout
+- Global state management using Context API
+- Custom useCart hook
+- Shopping cart persistence using localStorage
+- Reduced prop drilling
+- Responsive checkout page
+- Customer information and form validation
+- Dynamic order summary
+- Discount coupon functionality
+- Automatic order ID generation
+- Order confirmation page
+- Automatic cart clearance after checkout
+
+## Project Screenshots
+
+### Homepage
+![Homepage](./screenshots/homepage.png)
+
+### Product Details
+![Product Details](./screenshots/product-details.png)
+
+### Shopping Cart
+![Shopping Cart](./screenshots/shopping-cart.png)
+
+### Checkout Page
+![Checkout](./screenshots/checkout.png)
+
+### Discount Coupon
+![Discount Coupon](./screenshots/discount-coupon.png)
+
+### Order Confirmation
+![Order Confirmation](./screenshots/order-confirmation.png)
+
+### Mobile Responsive View
+![Mobile View](./screenshots/mobile-view.png)
 
 ## Technologies Used
 
 - React.js
-- Vite
-- JavaScript (ES6)
-- HTML5
-- CSS3
-- Git and GitHub
-
-## Components
-
-- Header.jsx
-- ProductCard.jsx
-- ProductGrid.jsx
-- Footer.jsx
-
-## How to Run
-
-1. Clone the repository.
-2. Open the project folder.
-3. Run `npm install`.
-4. Run `npm run dev`.
-5. Open the localhost URL displayed in the terminal.
-
-## Learning Outcomes
-
-Through this project, I learned how to create reusable
-React components, pass data using props, render lists
-using map(), and build responsive layouts using CSS Grid.
-
-## 🚀 Week 2 – Shopping Cart & Search with State
-
-### Overview
-
-In Week 2 of my React internship at SkillMe, I enhanced OmniStore by implementing an interactive shopping cart, real-time product search and dynamic category filtering using React state management.
-
-### Features Implemented
-
-- Functional Add to Cart buttons
-- Dynamic cart item counter
-- Increase and decrease product quantities
-- Automatic removal when quantity reaches zero
-- Duplicate product handling
-- Real-time total price calculation
-- Live product search
-- No products found message
-- Responsive sliding shopping cart
-- Dynamic category filters
-- Persistent cart using localStorage
-- Animated toast notifications
-- Mobile-responsive interface
-
-### Technologies Used
-
-- React.js
 - JavaScript (ES6+)
+- Vite
+- React Router DOM
+- React Context API
 - HTML5
 - CSS3
-- Vite
+- DummyJSON REST API
+- Browser localStorage
 - Git and GitHub
 - Vercel
 
-### Concepts Learned
+## Discount Coupon
 
-- React useState and useEffect hooks
-- Event handling
-- Lifting state up
-- Passing functions through props
-- Immutable state updates
-- Conditional rendering
-- Array methods – map, filter, find and reduce
-- Browser localStorage
+Use the coupon code SKILLME10 during checkout
+to receive a simulated 10% discount.
 
-### Getting Started
+## Getting Started
 
 Install dependencies:
 
-```bash
-npm install
-```
+    npm install
 
 Start the development server:
 
-```bash
-npm run dev
-```
+    npm run dev
 
-Build for production:
+Create a production build:
 
-```bash
-npm run build
-```
+    npm run build
 
-### Live Demo
+Run code quality checks:
 
-[Visit OmniStore](https://omni-store-aditya.vercel.app/)
+    npm run lint
 
-### Internship
+## Learning Outcomes
 
-React Frontend Development Internship  
-SkillMe
+Through this project, I gained practical experience
+in React component architecture, state management,
+API integration, client-side routing, form validation,
+responsive design and frontend deployment.
 
-### Author
+## Disclaimer
 
-Aditya Mali 
+OmniStore is an educational frontend project.
+The checkout process is simulated. No real payments
+are processed, and no products are shipped.
 
----
+## Acknowledgements
 
-## Week 3 – Real Products, Detail Pages & Routing
+Developed as part of the React Frontend Development
+Internship at SkillMe.
 
-As part of my React Frontend Internship at SkillMe,
-I upgraded OmniStore from a static product catalogue
-to a dynamic e-commerce application with API integration
-and client-side routing.
-
-### Features Implemented
-
-- Real-time product fetching using the DummyJSON API
-- Dynamic product detail pages
-- Client-side navigation using React Router
-- Product image gallery
-- Product ratings and stock availability
-- Discount percentage badges
-- Live product search
-- Dynamic category filtering
-- Shopping cart with localStorage persistence
-- Loading and error handling with retry functionality
-- Custom 404 Not Found page
-- Responsive product detail layouts
-
-### Technologies Used
-
-- React.js
-- JavaScript (ES6+)
-- React Router DOM
-- Vite
-- CSS3
-- DummyJSON REST API
-- LocalStorage
-- Git & GitHub
-- Vercel
-
-### React Concepts Practiced
-
-- useState
-- useEffect
-- useParams
-- useNavigate
-- Component-based architecture
-- Conditional rendering
-- Asynchronous data fetching
-- Dynamic routing and URL parameters
-- API error handling
-
-### API Integration
-
-Products: https://dummyjson.com/products?limit=30
-
-Categories: https://dummyjson.com/products/categories
-
-Product Details: https://dummyjson.com/products/1
-
-### Application Routes
-
-| Route | Description |
-|-------|-------------|
-| / | Product catalogue |
-| /product/:id | Individual product details |
-| * | Custom 404 page |
-
-### Live Demo
-
-https://omni-store-aditya.vercel.app/
-
-### Learning Outcomes
-
-This milestone helped me understand how React applications
-communicate with external APIs, manage asynchronous data,
-handle errors and provide seamless navigation without
-full-page reloads.
-
-I also improved my understanding of reusable components,
-state management and production deployment.
-
-### Author
-
-Aditya Mali
-React Frontend Intern – SkillMe
+Product data provided by DummyJSON.

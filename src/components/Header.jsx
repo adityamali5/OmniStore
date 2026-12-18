@@ -1,4 +1,9 @@
-function Header({ cartCount, search, setSearch, openCart }) {
+
+import { useCart } from '../context/cartContext.js'
+
+function Header({ search, setSearch, openCart }) {
+  const { cartCount } = useCart()
+
   return (
     <header className="header">
 

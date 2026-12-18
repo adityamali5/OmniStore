@@ -1,10 +1,24 @@
-function Cart({
-  cart,
-  cartTotal,
-  updateQuantity,
-  removeFromCart,
-  closeCart
-}) {
+
+import { useNavigate } from 'react-router-dom'
+import { useCart } from '../context/cartContext.js'
+
+function Cart({ closeCart }) {
+  const {
+    cart,
+    cartTotal,
+    updateQuantity,
+    removeFromCart
+  } = useCart()
+
+  const navigate = useNavigate()
+
+  function handleCheckout() {
+    if (cart.length === 0) return
+
+    closeCart()
+    navigate('/checkout')
+  }
+
   return (
     <>
       <div
@@ -101,6 +115,14 @@ function Cart({
                   ₹{cartTotal.toLocaleString('en-IN')}
                 </strong>
               </div>
+
+              <button
+                type="button"
+                className="checkout-btn"
+                onClick={handleCheckout}
+              >
+                Proceed to Checkout →
+              </button>
 
               <button
                 className="continue-btn"

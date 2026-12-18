@@ -1,3 +1,4 @@
+const currentYear = new Date().getFullYear()
 function Footer() {
   return (
     <footer className="footer">
@@ -8,7 +9,7 @@ function Footer() {
       <p>Everyday essentials, thoughtfully curated.</p>
 
       <div className="footer-bottom">
-        © {new Date().getFullYear()} OmniStore.
+        © {currentYear} OmniStore.
         All rights reserved.
       </div>
     </footer>
